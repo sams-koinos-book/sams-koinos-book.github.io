@@ -170,6 +170,18 @@ export const CHAPTERS = [
         action: 'fake-coin',
       },
       {
+        id: 'report-card',
+        text: 'Jo wants Sam to buy a brand new coin. Sam checks its report card first: one grade, A to F. It gets an F. One wallet holds almost all of it!',
+        scene: { bg: 'market', cast: ['sam:think:wow', 'jo:point'], props: ['magnifier', 'coins'], say: 'F?' },
+        tools: ['token-report-card'],
+        quiz: {
+          q: 'A new coin gets an F on its report card. What do you do?',
+          options: ['Buy it fast before it goes up', 'Read why, and keep my KOIN'],
+          answer: 1,
+          why: 'An F means big risks, like one wallet that can sell everything at once. Read the reasons first.',
+        },
+      },
+      {
         id: 'known-contracts',
         text: 'A long address pops up. What is it? Look it up. A known name helps. An unknown one means: slow down and check twice.',
         scene: { bg: 'lab', cast: ['sam:point:happy'], props: ['tag', 'magnifier'], say: 'Who is this?' },
@@ -195,6 +207,71 @@ export const CHAPTERS = [
     title: 'At the market',
     emoji: '🛒',
     pages: [
+      {
+        id: 'pay-link',
+        text: 'A customer wants a loaf. Sam shows a QR code: Pay 5 KOIN for one loaf. The customer scans it, checks it and pays. Sam\'s phone says Paid!',
+        scene: { bg: 'market', cast: ['sam:phone:happy', 'lee:cheer'], props: ['buns', 'phonebig'], say: 'Paid!' },
+        tools: ['pay-links'],
+        action: 'pay-link',
+        quiz: {
+          q: 'Why is a pay link safer than typing an address?',
+          options: ['Nobody types the address or amount, so nothing goes to the wrong place', 'It is faster to type'],
+          answer: 0,
+          why: 'The link carries the address and amount. You only check them and say yes in your wallet.',
+        },
+      },
+      {
+        id: 'gift-link',
+        text: 'It is Lee\'s birthday! Sam puts 3 KOIN in a gift link and writes it in a card. Lee opens the card and claims the gift with one tap.',
+        scene: { bg: 'market', cast: ['sam:cheer', 'lee:cheer:wow'], props: ['gift', 'phonebig'], say: 'For you!' },
+        tools: ['gift-links'],
+        action: 'gift-link',
+        quiz: {
+          q: 'Who can claim a gift link?',
+          options: ['Anyone who has the link, so share it only with the person it is for', 'Only people with a long address'],
+          answer: 0,
+          why: 'The link is the gift, like cash in a card. Until it is claimed, the giver can take it back.',
+        },
+      },
+      {
+        id: 'split-bill',
+        text: 'Lunch with friends! Lee pays 12 KOIN for the whole table, then sends one link. Sam and Ana each tap their name and pay 4 KOIN back.',
+        scene: { bg: 'market', cast: ['lee:phone:happy', 'sam:cheer'], props: ['buns', 'phonebig'], say: 'All paid!' },
+        tools: ['split-bill'],
+        action: 'split-bill',
+        quiz: {
+          q: 'How does Lee know who has paid?',
+          options: ['The bill link shows a tick next to each name, read from the chain', 'Lee has to ask everyone'],
+          answer: 0,
+          why: 'Each share is paid with its own number in the memo, so the page can find it on the chain.',
+        },
+      },
+      {
+        id: 'tip-jar',
+        text: 'A street singer has a tip button on her page. Lee loved the song, taps the button, picks 2 KOIN, checks the box and tips her.',
+        scene: { bg: 'market', cast: ['lee:phone:happy', 'sam:cheer'], props: ['phonebig'], say: 'Thank you!' },
+        tools: ['tip-jar'],
+        action: 'tip-jar',
+        quiz: {
+          q: 'Where does a tip go?',
+          options: ['Straight to the singer\'s own wallet', 'To a company that keeps part of it'],
+          answer: 0,
+          why: 'The button is just a link. The tip goes from your wallet to hers, with nobody in between.',
+        },
+      },
+      {
+        id: 'wallet-proof',
+        text: 'Sam won the bake-off prize! The host asks: is that wallet really yours? Sam signs a short note in the wallet. No coins move, and the host sees a green tick.',
+        scene: { bg: 'market', cast: ['sam:phone:happy', 'lee:cheer'], props: ['phonebig'], say: 'It is mine!' },
+        tools: ['wallet-proof'],
+        action: 'wallet-proof',
+        quiz: {
+          q: 'What does signing a wallet proof cost?',
+          options: ['Nothing: no coins move and no Mana is spent', 'A small fee in KOIN'],
+          answer: 0,
+          why: 'Signing a message is not a transaction. Only sign messages that start with Koinos wallet proof.',
+        },
+      },
       {
         id: 'claim-flour',
         text: 'Market day! The miller gives away Flour coins. Claim yours. Now you hold two coins: BUN and FLOUR.',
@@ -222,6 +299,12 @@ export const CHAPTERS = [
         text: 'Mia wants to swap too. Sam makes a swap link and sends it. Mia taps it, and A Few Pools opens, ready to go.',
         scene: { bg: 'market', cast: ['sam:phone:happy', 'mia:wave'], props: ['tag'], say: 'Tap this!' },
         tools: ['swap-links'],
+      },
+      {
+        id: 'pool-depth',
+        text: 'Before a big swap, Sam checks the pools. Deep pools give fair prices. A red warning means a pool just lost most of its KOIN.',
+        scene: { bg: 'market', cast: ['sam:think'], props: ['chart', 'magnifier'], say: 'Deep enough?' },
+        tools: ['pool-depth'],
       },
       {
         id: 'koin-price',
