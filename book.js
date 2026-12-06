@@ -267,7 +267,7 @@ function speakable(page) {
 
 function coverWords(words) {
   words.append(make('h2', 'page-title', TITLE), make('p', 'story', SUBTITLE),
-    make('p', 'story small', 'Tap Next, swipe the picture, or use the arrow keys. Tap Sam to see a new move! Answer questions to earn stars.'));
+    make('p', 'story small', 'Tap Next, swipe the picture, or use the arrow keys. Tap Sam to see a new move! Answer questions to collect stars.'));
   const start = make('button', 'big-btn', 'Start reading ▶');
   start.type = 'button';
   start.addEventListener('click', () => go(1));
